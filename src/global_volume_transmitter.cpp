@@ -35,6 +35,14 @@
 #include "spikecounter.h"
 #include "nest_impl.h"
 
+using namespace nest;
+
+void
+weideldopanest::register_global_volume_transmitter( const std::string& name )
+{
+  register_node_model< global_volume_transmitter >( name );
+}
+
 /* ----------------------------------------------------------------
  * Default constructor defining default parameters
  * ---------------------------------------------------------------- */

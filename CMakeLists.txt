@@ -23,7 +23,7 @@ list( APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake )
 include( ProcessDependencies )
 
 # Build the complete module name:
-set( MODULE_NAME mymodule )
+set( MODULE_NAME weideldopamodule )
 
 # Specify your module version
 set( MODULE_VERSION_MAJOR 0 )

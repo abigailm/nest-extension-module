@@ -272,9 +272,9 @@ dopa_connection< targetidentifierT >::dopa_connection()
  , Kplus_( 0.0 )
  , n_( 0.0 )
  , running_avg_( 0.0 )
- , dopa_spikes_idx_( 0 )
  , t_last_update_( 0.0 )
  , t_last_spike_( 0.0 )
+ , dopa_spikes_idx_( 0 )
 {
 }
 

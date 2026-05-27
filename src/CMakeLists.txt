@@ -19,23 +19,12 @@
 
 # Add all your sources here and specify dependencies, e.g., link libraries
 set( MODULE_SOURCES
-     mymodule.cpp
-     pif_psc_alpha.h pif_psc_alpha.cpp
-     drop_odd_spike_connection.h drop_odd_spike_connection.cpp
-     step_pattern_builder.h step_pattern_builder.cpp
-     recording_backend_socket.h recording_backend_socket.cpp
+     weideldopamodule.cpp
+     global_volume_transmitter.h global_volume_transmitter.cpp
+     dopa_connection.h dopa_connection.cpp
    )
 
-check_have_sfml_audio()
-if ( HAVE_SFML_AUDIO )
-  list( APPEND MODULE_SOURCES
-        recording_backend_soundclick.h recording_backend_soundclick.cpp
-      )
-  set( USER_LINK_LIBRARIES sfml-audio )
-  add_definitions( -DHAVE_SFML_AUDIO )
-else ()
-  message( "-- Skip build of recording backend >SoundClick<. sfml-audio is not installed." )
-endif ()
+# dopa_connection.h dopa_connection.cpp
 
 add_library( ${MODULE_NAME}_module MODULE ${MODULE_SOURCES} )
 target_link_libraries(${MODULE_NAME}_module ${USER_LINK_LIBRARIES})

@@ -27,6 +27,15 @@
 #include "connector_model.h"
 #include "event.h"
 #include "kernel_manager.h"
+#include "nest_impl.h"
+
+
+
+void
+weideldopanest::register_dopa_connection( const std::string& name )
+{
+    nest::register_connection_model< dopa_connection >( name );
+}
 
 namespace weideldopanest
 {

@@ -37,6 +37,8 @@
 
 namespace weideldopanest
 {
+   void register_global_volume_transmitter( const std::string& name );
+
 /* BeginDocumentation
 
 Name: global_volume_transmitter - Node used in combination with neuromodulated synaptic
@@ -65,41 +67,29 @@ SeeAlso: dopa_connection
 *
 * @ingroup Devices
 */
-class ConnectorBase;
+//class ConnectorBase;
 
-void register_global_volume_transmitter( const std::string& name );
+
 
 class global_volume_transmitter : public nest::ArchivingNode
 {
 
 public:
+  /**
+   * The constructor is only used to create the model prototype in the model
+   * manager.
+   */
  global_volume_transmitter();
  global_volume_transmitter( const global_volume_transmitter& );
-
- bool
- has_proxies() const override
- {
-   return false;
- }
     
- bool
- local_receiver() const override
- {
-   return false;
- }
-    
- std::string
- get_element_type() const override
- {
-    return nest::names::other;
- }
- /**
-  * Import sets of overloaded virtual functions.
-  * @see Technical Issues / Virtual Functions: Overriding, Overloading, and
-  * Hiding
-  */
- using nest::Node::handle;
- using nest::Node::handles_test_event;
+    /**
+     * Import sets of overloaded virtual functions.
+     * @see Technical Issues / Virtual Functions: Overriding, Overloading, and
+     * Hiding
+     */
+    using nest::Node::handle;
+    using nest::Node::handles_test_event;
+ 
 
  void handle( nest::SpikeEvent& ) override;
 
@@ -115,13 +105,36 @@ public:
    **/
   void set_local_device_id( const size_t ldid ) override;
   size_t get_local_device_id() const override;
+  const std::vector< nest::spikecounter >& deliver_spikes();
+    
+  bool
+  has_proxies() const override
+  {
+    return false;
+  }
+       
+  bool
+  local_receiver() const override
+  {
+    return false;
+   }
+       
+  std::string
+  get_element_type() const override
+  {
+    return nest::names::other;
+  }
 
- const std::vector< nest::spikecounter >& deliver_spikes();
+  
 
 private:
+ //! Reset internal buffers
  void init_buffers_() override;
+    
+ //! Initialize auxiliary quantities, leave parameters and state untouched.
  void pre_run_hook() override;
 
+ //! Take device through given time interval
  void update( const nest::Time&, const long, const long ) override;
 
  // --------------------------------------------
@@ -155,7 +168,7 @@ private:
 };
 
 inline size_t
-global_volume_transmitter::handles_test_event( nest::SpikeEvent&, size_t receptor_type )
+weideldopanest::global_volume_transmitter::handles_test_event( nest::SpikeEvent&, size_t receptor_type )
 {
  if ( receptor_type != 0 )
  {
@@ -165,13 +178,13 @@ global_volume_transmitter::handles_test_event( nest::SpikeEvent&, size_t recepto
 }
 
 inline void
-global_volume_transmitter::get_status( Dictionary& d ) const
+weideldopanest::global_volume_transmitter::get_status( Dictionary& d ) const
 {
     P_.get( d );
 }
 
 inline void
-global_volume_transmitter::set_status( const Dictionary& d )
+weideldopanest::global_volume_transmitter::set_status( const Dictionary& d )
 {
  Parameters_ ptmp = P_; // temporary copy in case of errors
  ptmp.set( d, this );         // throws if BadProperty
@@ -181,13 +194,13 @@ global_volume_transmitter::set_status( const Dictionary& d )
 }
 
 inline void
-global_volume_transmitter::set_local_device_id( const size_t ldid )
+weideldopanest::global_volume_transmitter::set_local_device_id( const size_t ldid )
 {
   local_device_id_ = ldid;
 }
 
 inline size_t
-global_volume_transmitter::get_local_device_id() const
+weideldopanest::global_volume_transmitter::get_local_device_id() const
 {
   return local_device_id_;
 }

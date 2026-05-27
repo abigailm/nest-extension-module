@@ -1,5 +1,5 @@
 /*
- *  weideldopamodule.cpp
+ *  mymodule.cpp
  *
  *  This file is part of NEST.
  *
@@ -24,7 +24,6 @@
 #include "dopa_connection.h"
 #include "global_volume_transmitter.h"
 
-
 // Includes from NEST
 #include "nest_extension_interface.h"
 
@@ -45,12 +44,14 @@ weideldopanest::WeidelDopaModule weideldopamodule_LTX_module;
 
 void weideldopanest::WeidelDopaModule::initialize()
 {
-    /* Register the dopaminergic synapse type.
-     */
-  weideldopanest::register_dopa_connection( "dopa_connection" );
+  /* Register a neuron or device model.
+   */
+    weideldopanest::register_global_volume_transmitter( "global_volume_transmitter" );
+    
 
-    /* Register the gloabl volume transmitter.
-     */
-  weideldopanest::register_global_volume_transmitter( "global_volume_transmitter" );
+  /* Register a synapse type.
+   */
+    weideldopanest::register_dopa_connection( "dopa_connection" );
+
 }
 
